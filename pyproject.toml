@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ipi-provisioner-mcp-server"
+version = "0.1.0"
+description = "IPI Cluster Provisioning Assistant MCP Server for OpenShift Baremetal"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=2.10.6",
+    "httpx>=0.28.1",
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-mock>=3.10.0",
+    "pyyaml>=6.0.1",
+    "pydantic>=2.0.0",
+    "ipaddress>=1.0.23",
+    "jsonschema>=4.20.0",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["mcp_server/", "main.py", "templates/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
